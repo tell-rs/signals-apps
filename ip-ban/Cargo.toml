@@ -1,0 +1,38 @@
+[package]
+name = "signals-ip-ban"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "IP ban app — bans IPs via nftables/iptables from the signal bus"
+
+[lib]
+name = "signals_ip_ban"
+path = "src/lib.rs"
+
+[[bin]]
+name = "signals-ip-ban"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+signals-sdk = { workspace = true }
+tokio = { workspace = true, features = ["rt-multi-thread", "signal", "time", "process", "fs", "macros"] }
+clap = { workspace = true }
+toml = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+parking_lot = { workspace = true, optional = true }
+
+[features]
+test-utils = ["dep:parking_lot"]
+
+[dev-dependencies]
+parking_lot = { workspace = true }
+tokio = { workspace = true, features = ["rt", "macros", "time"] }

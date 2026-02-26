@@ -1,0 +1,18 @@
+[agent]
+server_url = "http://tell.example.com:3000"
+# token = "tell_eyJ..."              # inline token
+token_file = "/etc/signals/token"    # or read from file
+workspace_id = "ws-abc-123"
+
+[filter]
+kind = "ip.*"
+source = "transform:jail:*"
+
+[firewall]
+backend = "nftables"                 # or "iptables"
+table = "inet signals-ip-ban"        # nftables only
+set_name = "banned"                  # nft set / iptables chain name
+
+[state]
+path = "/var/lib/signals-ip-ban/state.json"
+max_ban_secs = 604800                # 1 week safety cap
